@@ -1,0 +1,392 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/lib/types"
+
+// Values
+pub fn box(Array[Element]) -> Element
+
+pub fn box_(BoxProps, Array[Element]) -> Element
+
+pub fn column(Array[Element]) -> Element
+
+pub fn column_(ColumnProps, Array[Element]) -> Element
+
+pub fn hspacer(Int) -> Element
+
+pub fn input(InputProps) -> Element
+
+pub fn list(ListProps, Array[Element]) -> Element
+
+pub fn loading(String) -> Element
+
+pub fn modal(ModalProps, Array[Element]) -> Element
+
+pub fn modal_confirm(String, Int) -> ModalProps
+
+pub fn modal_error(String, Int) -> ModalProps
+
+pub fn modal_info(String, Int) -> ModalProps
+
+pub fn modal_warning(String, Int) -> ModalProps
+
+pub fn progress_bar(ProgressBarProps) -> Element
+
+pub fn row(Array[Element]) -> Element
+
+pub fn row_(RowProps, Array[Element]) -> Element
+
+pub fn scrollable(ScrollableProps, Array[Element]) -> Element
+
+pub fn select(SelectProps) -> Element
+
+pub fn spacer(Int, Int) -> Element
+
+pub fn spinner(SpinnerProps) -> Element
+
+pub fn stream_done(String, Style) -> Element
+
+pub fn stream_text(String, Style, Bool) -> Element
+
+pub fn streaming(String, Style) -> Element
+
+pub fn styled(String, Style) -> Element
+
+pub fn table(TableProps, Array[TableRow]) -> Element
+
+pub fn table_row(Array[String]) -> TableRow
+
+pub fn text(String) -> Element
+
+pub fn textarea(TextAreaProps) -> Element
+
+pub fn vspacer(Int) -> Element
+
+pub fn wrapped(String, Style, Int) -> Element
+
+// Errors
+
+// Types and methods
+pub(all) enum Align {
+  Left
+  Center
+  Right
+}
+
+pub enum BorderStyle {
+  Single
+}
+
+pub struct BoxProps {
+  title : String?
+  border : Bool
+  border_style : BorderStyle
+  padding : Int
+  width : Int?
+  height : Int?
+  align : Align
+  valign : VAlign
+}
+pub fn BoxProps::new() -> Self
+pub fn BoxProps::with_align(Self, Align) -> Self
+pub fn BoxProps::with_border(Self, Bool) -> Self
+pub fn BoxProps::with_height(Self, Int) -> Self
+pub fn BoxProps::with_padding(Self, Int) -> Self
+pub fn BoxProps::with_title(Self, String) -> Self
+pub fn BoxProps::with_valign(Self, VAlign) -> Self
+pub fn BoxProps::with_width(Self, Int) -> Self
+
+pub(all) enum Color {
+  Default
+  Black
+  Red
+  Green
+  Yellow
+  Blue
+  Magenta
+  Cyan
+  White
+  BrightBlack
+  BrightRed
+  BrightGreen
+  BrightYellow
+  BrightBlue
+  BrightMagenta
+  BrightCyan
+  BrightWhite
+  Index(Int)
+  RGB(Int, Int, Int)
+}
+
+pub struct ColumnProps {
+  align : Align
+  gap : Int
+}
+pub fn ColumnProps::new() -> Self
+pub fn ColumnProps::with_align(Self, Align) -> Self
+pub fn ColumnProps::with_gap(Self, Int) -> Self
+
+pub(all) enum Direction {
+  Horizontal
+  Vertical
+}
+
+pub enum Element {
+  Text(String, Style)
+  WrappedText(String, Style, Int)
+  StreamText(String, Style, Bool)
+  Box(BoxProps, Array[Element])
+  List(ListProps, Array[Element])
+  Input(InputProps)
+  TextArea(TextAreaProps)
+  Row(RowProps, Array[Element])
+  Column(ColumnProps, Array[Element])
+  Spacer(Int, Int)
+  ProgressBar(ProgressBarProps)
+  Table(TableProps, Array[TableRow])
+  Select(SelectProps)
+  Scrollable(ScrollableProps, Array[Element])
+  Modal(ModalProps, Array[Element])
+  Spinner(SpinnerProps)
+}
+
+pub struct InputProps {
+  value : String
+  placeholder : String
+  focused : Bool
+  cursor_pos : Int
+  max_length : Int?
+  history : Array[String]
+  history_index : Int?
+  history_draft : String
+}
+pub fn InputProps::backspace(Self) -> Self
+pub fn InputProps::clear(Self) -> Self
+pub fn InputProps::commit(Self) -> Self
+pub fn InputProps::delete(Self) -> Self
+pub fn InputProps::history_next(Self) -> Self
+pub fn InputProps::history_prev(Self) -> Self
+pub fn InputProps::insert_text(Self, String) -> Self
+pub fn InputProps::move_cursor_end(Self) -> Self
+pub fn InputProps::move_cursor_home(Self) -> Self
+pub fn InputProps::move_cursor_left(Self) -> Self
+pub fn InputProps::move_cursor_right(Self) -> Self
+pub fn InputProps::new() -> Self
+pub fn InputProps::with_cursor(Self, Int) -> Self
+pub fn InputProps::with_focused(Self, Bool) -> Self
+pub fn InputProps::with_history(Self, Array[String]) -> Self
+pub fn InputProps::with_max_length(Self, Int) -> Self
+pub fn InputProps::with_placeholder(Self, String) -> Self
+pub fn InputProps::with_value(Self, String) -> Self
+
+pub(all) enum Key {
+  Char(Char)
+  Utf8(String)
+  Enter
+  Tab
+  Backspace
+  Delete
+  Escape
+  Up
+  Down
+  Left
+  Right
+  Home
+  End
+  PageUp
+  PageDown
+  F(Int)
+  Ctrl(Key)
+  Alt(Key)
+  Shift(Key)
+  Unknown(String)
+}
+pub fn Key::ctrl_char(Self) -> Char?
+pub fn Key::is_confirm(Self) -> Bool
+pub fn Key::is_ctrl(Self) -> Bool
+pub fn Key::is_navigation(Self) -> Bool
+pub fn Key::is_quit(Self) -> Bool
+
+pub struct ListProps {
+  selected : Int?
+  max_height : Int?
+}
+pub fn ListProps::new() -> Self
+pub fn ListProps::with_selected(Self, Int) -> Self
+
+pub struct ModalProps {
+  title : String
+  width : Int
+  show_close : Bool
+  modal_type : ModalType
+}
+pub fn ModalProps::new() -> Self
+pub fn ModalProps::with_close(Self, Bool) -> Self
+pub fn ModalProps::with_title(Self, String) -> Self
+pub fn ModalProps::with_type(Self, ModalType) -> Self
+pub fn ModalProps::with_width(Self, Int) -> Self
+
+pub enum ModalType {
+  Info
+  Warning
+  Error
+  Confirm
+}
+
+pub struct ProgressBarProps {
+  progress : Double
+  width : Int
+  filled_char : String
+  empty_char : String
+  show_percent : Bool
+  fg : Color?
+  bg : Color?
+}
+pub fn ProgressBarProps::new() -> Self
+pub fn ProgressBarProps::with_chars(Self, String, String) -> Self
+pub fn ProgressBarProps::with_color(Self, Color) -> Self
+pub fn ProgressBarProps::with_progress(Self, Double) -> Self
+pub fn ProgressBarProps::with_width(Self, Int) -> Self
+
+pub struct RowProps {
+  align : Align
+  gap : Int
+}
+pub fn RowProps::new() -> Self
+pub fn RowProps::with_align(Self, Align) -> Self
+pub fn RowProps::with_gap(Self, Int) -> Self
+
+pub struct ScrollableProps {
+  viewport_height : Int
+  offset : Int
+  show_scrollbar : Bool
+  auto_scroll : Bool
+  follow_tail : Bool
+}
+pub fn ScrollableProps::new() -> Self
+pub fn ScrollableProps::page_down(Self) -> Self
+pub fn ScrollableProps::page_up(Self) -> Self
+pub fn ScrollableProps::resolve_offset(Self, Int) -> Int
+pub fn ScrollableProps::resume_follow_tail(Self) -> Self
+pub fn ScrollableProps::scroll_by(Self, Int) -> Self
+pub fn ScrollableProps::with_auto_scroll(Self, Bool) -> Self
+pub fn ScrollableProps::with_follow_tail(Self, Bool) -> Self
+pub fn ScrollableProps::with_height(Self, Int) -> Self
+pub fn ScrollableProps::with_offset(Self, Int) -> Self
+pub fn ScrollableProps::with_scrollbar(Self, Bool) -> Self
+
+pub struct SelectProps {
+  options : Array[String]
+  selected : Int
+  expanded : Bool
+  placeholder : String
+  max_height : Int?
+}
+pub fn SelectProps::new() -> Self
+pub fn SelectProps::with_expanded(Self, Bool) -> Self
+pub fn SelectProps::with_max_height(Self, Int) -> Self
+pub fn SelectProps::with_options(Self, Array[String]) -> Self
+pub fn SelectProps::with_selected(Self, Int) -> Self
+
+pub struct SpinnerProps {
+  spinner_type : SpinnerType
+  frame : Int
+  text : String
+  style : Style
+}
+pub fn SpinnerProps::circle() -> Self
+pub fn SpinnerProps::dots() -> Self
+pub fn SpinnerProps::get_frame_char(Self) -> String
+pub fn SpinnerProps::line() -> Self
+pub fn SpinnerProps::moon() -> Self
+pub fn SpinnerProps::new() -> Self
+pub fn SpinnerProps::simple() -> Self
+pub fn SpinnerProps::with_frame(Self, Int) -> Self
+pub fn SpinnerProps::with_style(Self, Style) -> Self
+pub fn SpinnerProps::with_text(Self, String) -> Self
+pub fn SpinnerProps::with_type(Self, SpinnerType) -> Self
+
+pub enum SpinnerType {
+  Line
+  Dots
+  Circle
+  Moon
+  Simple
+}
+
+pub struct Style {
+  fg : Color?
+  bg : Color?
+  bold : Bool
+  underline : Bool
+  italic : Bool
+  reverse : Bool
+  dim : Bool
+  blink : Bool
+}
+pub fn Style::bg(Self, Color) -> Self
+pub fn Style::bold(Self) -> Self
+pub fn Style::dim(Self) -> Self
+pub fn Style::fg(Self, Color) -> Self
+pub fn Style::italic(Self) -> Self
+pub fn Style::merge(Self, Self) -> Self
+pub fn Style::new() -> Self
+pub fn Style::reverse(Self) -> Self
+pub fn Style::underline(Self) -> Self
+
+pub struct TableProps {
+  columns : Array[Int]
+  headers : Array[String]
+  selected : Int?
+  scroll_offset : Int
+  max_rows : Int?
+}
+pub fn TableProps::new() -> Self
+pub fn TableProps::with_columns(Self, Array[Int]) -> Self
+pub fn TableProps::with_headers(Self, Array[String]) -> Self
+pub fn TableProps::with_max_rows(Self, Int) -> Self
+pub fn TableProps::with_scroll(Self, Int) -> Self
+pub fn TableProps::with_selected(Self, Int) -> Self
+
+pub struct TableRow {
+  cells : Array[String]
+}
+
+pub(all) enum TextAreaDirection {
+  Up
+  Down
+  Left
+  Right
+}
+
+pub struct TextAreaProps {
+  lines : Array[String]
+  cursor_row : Int
+  cursor_col : Int
+  focused : Bool
+  placeholder : String
+  max_width : Int?
+  max_rows : Int?
+  scroll_offset : Int
+}
+pub fn TextAreaProps::backspace(Self) -> Self
+pub fn TextAreaProps::ensure_cursor_visible(Self) -> Self
+pub fn TextAreaProps::get_content(Self) -> String
+pub fn TextAreaProps::insert_char(Self, Char) -> Self
+pub fn TextAreaProps::move_cursor(Self, TextAreaDirection) -> Self
+pub fn TextAreaProps::new() -> Self
+pub fn TextAreaProps::with_content(Self, String) -> Self
+pub fn TextAreaProps::with_cursor(Self, Int, Int) -> Self
+pub fn TextAreaProps::with_focused(Self, Bool) -> Self
+pub fn TextAreaProps::with_max_rows(Self, Int) -> Self
+pub fn TextAreaProps::with_max_width(Self, Int) -> Self
+pub fn TextAreaProps::with_placeholder(Self, String) -> Self
+
+pub(all) enum VAlign {
+  Top
+  Middle
+  Bottom
+}
+
+// Type aliases
+
+// Traits
+

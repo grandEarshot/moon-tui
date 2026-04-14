@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/examples/agent"
+
+// Values
+
+// Errors
+
+// Types and methods
+type AgentState derive(Eq)
+
+type AppMsg
+
+type Message
+
+type Model
+
+type Role derive(Eq)
+
+// Type aliases
+
+// Traits
+

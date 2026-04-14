@@ -1,0 +1,21 @@
+{
+  "name": "grandEarshot/tui",
+  "version": "0.1.0",
+  "readme": "README.mbt.md",
+  "repository": "https://github.com/grandEarshot/moon-tui",
+  "license": "Apache-2.0",
+  "keywords": ["tui", "terminal", "cli"],
+  "description": "A terminal user interface library for MoonBit inspired by Bubble Tea.",
+  "exclude": [
+    "cmd",
+    "docs",
+    "examples",
+    "test",
+    ".github",
+    ".githooks",
+    ".codex",
+    "AGENTS.md",
+    "**/*_test.mbt",
+    "**/*_wbtest.mbt"
+  ]
+}

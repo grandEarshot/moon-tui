@@ -1,0 +1,123 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/lib/core"
+
+import {
+  "grandEarshot/tui/lib/terminal",
+  "grandEarshot/tui/lib/types",
+}
+
+// Values
+pub fn[Message] app_event(Message) -> Event[Message]
+
+pub fn batch(Array[Cmd]) -> Cmd
+
+pub fn[Message] batch_effects(Array[Effect[Message]]) -> Effect[Message]
+
+pub fn[Message] cancel(Int) -> Effect[Message]
+
+pub fn delay(Int, Msg) -> Cmd
+
+pub fn[Message] delay_event(Int, Event[Message]) -> Effect[Message]
+
+pub fn[Message] delay_msg(Int, Message) -> Effect[Message]
+
+pub fn[Message] emit(Event[Message]) -> Effect[Message]
+
+pub fn every(Int, Msg) -> Cmd
+
+pub fn[Message] every_event(Int, Event[Message]) -> Effect[Message]
+
+pub fn[Message] every_msg(Int, Message) -> Effect[Message]
+
+pub fn[Message] key_event(@types.Key) -> Event[Message]
+
+pub fn[Message] no_effect() -> Effect[Message]
+
+pub fn none() -> Cmd
+
+pub fn[Message] paste_event(String) -> Event[Message]
+
+pub fn quit() -> Cmd
+
+pub fn[Message] quit_effect() -> Effect[Message]
+
+pub fn read_event(@terminal.Terminal) -> Msg?
+
+pub fn read_key(@terminal.Terminal) -> @types.Key?
+
+pub fn[Message] resize_event(Int, Int) -> Event[Message]
+
+pub fn[Model] run(() -> (Model, Cmd), (Model, Msg) -> (Model, Cmd), (Model) -> @types.Element) -> Unit
+
+pub fn[Model, Message] run_app(() -> (Model, Effect[Message]), (Model, Event[Message]) -> (Model, Effect[Message]), (Model) -> @types.Element) -> Unit
+
+pub fn[Message] send(Message) -> Effect[Message]
+
+pub fn[Message] source(Int, Int, () -> SourcePoll[Message], start_delay_ms? : Int) -> SourceSpec[Message]
+
+pub fn[Message] source_done() -> SourcePoll[Message]
+
+pub fn[Message] source_done_with(Event[Message]) -> SourcePoll[Message]
+
+pub fn[Message] source_emit(Event[Message]) -> SourcePoll[Message]
+
+pub fn[Message] source_pending() -> SourcePoll[Message]
+
+pub fn[Message] start_source(SourceSpec[Message]) -> Effect[Message]
+
+pub fn[Message] tick_event(Int) -> Event[Message]
+
+// Errors
+
+// Types and methods
+pub enum Cmd {
+  NoneCmd
+  Quit
+  Delay(Int, Msg)
+  Every(Int, Msg)
+  Batch(Array[Cmd])
+}
+
+pub enum Effect[Message] {
+  NoneEffect
+  Quit
+  Emit(Event[Message])
+  Delay(Int, Event[Message])
+  Every(Int, Event[Message])
+  StartSource(SourceSpec[Message])
+  Cancel(Int)
+  Batch(Array[Effect[Message]])
+}
+
+pub enum Event[Message] {
+  KeyPress(@types.Key)
+  Paste(String)
+  Resize(Int, Int)
+  Tick(Int)
+  App(Message)
+}
+
+pub(all) enum Msg {
+  KeyPress(@types.Key)
+  Resize(Int, Int)
+  Tick(Int)
+}
+
+pub enum SourcePoll[Message] {
+  Pending
+  Emit(Event[Message])
+  Done
+  DoneWith(Event[Message])
+}
+
+pub struct SourceSpec[Message] {
+  id : Int
+  poll_interval_ms : Int
+  start_delay_ms : Int
+  poll : () -> SourcePoll[Message]
+}
+
+// Type aliases
+
+// Traits
+

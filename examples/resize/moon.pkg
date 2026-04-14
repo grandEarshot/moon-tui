@@ -1,0 +1,11 @@
+// Resize example
+
+import {
+  "grandEarshot/tui/lib/core" @core,
+  "grandEarshot/tui/lib/types" @types,
+  "grandEarshot/tui/lib/terminal" @terminal,
+}
+
+options(
+  "is-main": true,
+)

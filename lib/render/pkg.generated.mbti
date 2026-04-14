@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/lib/render"
+
+import {
+  "grandEarshot/tui/lib/types",
+}
+
+// Values
+pub fn render(@types.Element) -> String
+
+pub fn render_with_width(@types.Element, Int) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+

@@ -1,0 +1,8 @@
+// render module - Element 渲染
+
+import {
+  "grandEarshot/tui/lib/types" @types,
+  "grandEarshot/tui/lib/terminal" @terminal,
+  "grandEarshot/tui/lib/styles" @styles,
+  "grandEarshot/tui/lib/widget" @widget,
+}

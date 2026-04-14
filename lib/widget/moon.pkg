@@ -1,0 +1,6 @@
+// Widget module - 渲染组件实现
+
+import {
+  "grandEarshot/tui/lib/types" @types,
+  "grandEarshot/tui/lib/styles" @styles,
+}

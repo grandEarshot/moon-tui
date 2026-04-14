@@ -1,0 +1,10 @@
+// Todo example
+
+import {
+  "grandEarshot/tui/lib/core" @core,
+  "grandEarshot/tui/lib/types" @types,
+}
+
+options(
+  "is-main": true,
+)

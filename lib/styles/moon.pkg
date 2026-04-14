@@ -1,0 +1,6 @@
+// Styles module - ANSI 样式工具函数
+
+import {
+  "grandEarshot/tui/lib/types" @types,
+  "grandEarshot/tui/lib/terminal" @terminal,
+}

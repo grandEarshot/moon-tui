@@ -1,0 +1,16 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/examples/textarea"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Mode
+
+type Model
+
+// Type aliases
+
+// Traits
+

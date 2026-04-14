@@ -1,0 +1,7 @@
+// import {
+//   "grandEarshot/tui" @lib,
+// }
+
+options(
+  "is-main": true,
+)

@@ -1,0 +1,9 @@
+// Core module - Program, Cmd, Subscription
+
+import {
+  "grandEarshot/tui/lib/types" @types,
+  "grandEarshot/tui/lib/terminal" @terminal,
+  "grandEarshot/tui/lib/render" @render,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/queue" @queue,
+}

@@ -1,0 +1,9 @@
+// Terminal module - 终端控制
+
+import {
+  "moonbitlang/core/encoding/utf8" @encoding,
+}
+
+options(
+  "native-stub": [ "termios.c" ],
+)

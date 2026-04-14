@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "grandEarshot/tui/examples/todo"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Mode
+
+type Model
+
+type TodoItem
+
+// Type aliases
+
+// Traits
+
